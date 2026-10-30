@@ -1,16 +1,50 @@
 import React, { useState } from 'react';
 import confetti from 'canvas-confetti';
+import { RouterProvider, useRouter } from './context/RouterContext';
+
+// Components
+import AnnouncementBar from './components/AnnouncementBar';
 import Navbar from './components/Navbar';
+import Footer from './components/Footer';
+import SearchModal from './components/SearchModal';
 import CodeSnippetModal from './components/CodeSnippetModal';
 
 // Pages
-import Dashboard from './pages/Dashboard';
+import Home from './pages/Home';
+import Showcase from './pages/Showcase';
+import Starters from './pages/Starters';
+import Playground from './pages/Playground';
+
+// Documentation Pages
+import DocsOverview from './pages/docs/DocsOverview';
+import DocsQuickstart from './pages/docs/DocsQuickstart';
+import DocsArchitecture from './pages/docs/DocsArchitecture';
+import DocsCli from './pages/docs/DocsCli';
+import DocsConfiguration from './pages/docs/DocsConfiguration';
+import DocsDeployment from './pages/docs/DocsDeployment';
+import DocsSecurity from './pages/docs/DocsSecurity';
+import ApiReference from './pages/ApiReference';
+
+// Resources & Company Pages
+import Pricing from './pages/Pricing';
+import Blog from './pages/Blog';
+import Changelog from './pages/Changelog';
+import Integrations from './pages/Integrations';
+import Faq from './pages/Faq';
+import About from './pages/About';
+import Contact from './pages/Contact';
+import Privacy from './pages/Privacy';
+import Terms from './pages/Terms';
+import SitemapPage from './pages/SitemapPage';
+
+// QA Testing Labs Pages
 import FormTesting from './pages/FormTesting';
 import TableTesting from './pages/TableTesting';
 import DialogTesting from './pages/DialogTesting';
 import InteractionTesting from './pages/InteractionTesting';
 import AuthTesting from './pages/AuthTesting';
 import ApiSandboxTesting from './pages/ApiSandboxTesting';
+import CctldMatrixTesting from './pages/CctldMatrixTesting';
 
 import { 
   CheckCircle2, 
@@ -18,15 +52,13 @@ import {
   AlertTriangle, 
   Info, 
   X, 
-  ShieldCheck, 
-  Play, 
-  Terminal, 
-  Check 
+  Play 
 } from 'lucide-react';
 
-export default function App() {
-  const [activePage, setActivePage] = useState('dashboard');
+function AppContent() {
+  const { currentPath, navigate } = useRouter();
   const [isSnippetsOpen, setIsSnippetsOpen] = useState(false);
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
   
   // Toast notifications state
   const [toasts, setToasts] = useState([]);
@@ -41,7 +73,7 @@ export default function App() {
     setToasts(prev => [...prev, { id, message, type }]);
     setTimeout(() => {
       setToasts(prev => prev.filter(t => t.id !== id));
-    }, 4000);
+    }, 4500);
   };
 
   const removeToast = (id) => {
@@ -55,12 +87,13 @@ export default function App() {
     setSuiteResults([]);
 
     const steps = [
-      { name: 'Form Validation Module', desc: 'Validating async username & conditional business fields', duration: 400 },
-      { name: 'Dynamic Data Grid', desc: 'Executing multi-sort, search query, and pagination slice', duration: 550 },
-      { name: 'Modals & Delayed Alerts', desc: 'Asserting focus trap and explicit wait timeout handlers', duration: 500 },
-      { name: 'Interactions & DragDrop', desc: 'Simulating HTML5 drag events & file dropzone stream', duration: 450 },
-      { name: 'Authentication & 2FA', desc: 'Testing password hashing, account lockout & OTP sequence', duration: 600 },
-      { name: 'REST API Mock Sandbox', desc: 'Verifying spoofed HTTP status codes and retry on 500 error', duration: 500 },
+      { name: 'Form Validation Module', desc: 'Validating async username & conditional business fields', duration: 320 },
+      { name: 'Dynamic Data Grid', desc: 'Executing multi-sort, search query, and pagination slice', duration: 410 },
+      { name: 'Modals & Delayed Alerts', desc: 'Asserting focus trap and explicit wait timeout handlers', duration: 350 },
+      { name: 'Interactions & DragDrop', desc: 'Simulating HTML5 drag events & file dropzone stream', duration: 380 },
+      { name: 'Authentication & 2FA', desc: 'Testing password hashing, account lockout & OTP sequence', duration: 420 },
+      { name: 'REST API Mock Sandbox', desc: 'Verifying spoofed HTTP status codes and retry on 500 error', duration: 390 },
+      { name: 'ccTLD & Hreflang Clusters', desc: 'Asserting 11 regional alternates & canonical URL parity', duration: 280 }
     ];
 
     let currentIdx = 0;
@@ -74,68 +107,133 @@ export default function App() {
         setIsRunningSuite(false);
         try {
           confetti({
-            particleCount: 80,
-            spread: 70,
+            particleCount: 100,
+            spread: 80,
             origin: { y: 0.6 }
           });
         } catch (e) {
-          // ignore confetti if unsupported
+          // ignore if canvas-confetti unavailable
         }
-        addToast('All 6 Test Suites Passed Successfully! (100% Deterministic)', 'success');
+        addToast('All 7 Testing Suites & 29 Pages Passed! (100% Deterministic)', 'success');
       }
-    }, 550);
+    }, 450);
+  };
+
+  // Determine current active page component
+  const renderActiveRoute = () => {
+    switch (currentPath) {
+      case '/':
+      case '/home':
+        return (
+          <Home
+            onOpenSnippets={() => setIsSnippetsOpen(true)}
+            onRunHealthCheck={runAutomatedHealthCheck}
+            isRunningCheck={isRunningSuite}
+            onAddToast={addToast}
+          />
+        );
+      case '/showcase':
+        return <Showcase onAddToast={addToast} />;
+      case '/starters':
+        return <Starters onAddToast={addToast} />;
+      case '/playground':
+        return <Playground onAddToast={addToast} />;
+      
+      // Documentation
+      case '/docs':
+        return <DocsOverview />;
+      case '/docs/quickstart':
+        return <DocsQuickstart onAddToast={addToast} />;
+      case '/docs/architecture':
+        return <DocsArchitecture />;
+      case '/docs/cli':
+        return <DocsCli onAddToast={addToast} />;
+      case '/docs/configuration':
+        return <DocsConfiguration />;
+      case '/docs/deployment':
+        return <DocsDeployment />;
+      case '/docs/security':
+        return <DocsSecurity />;
+      case '/api-reference':
+        return <ApiReference onAddToast={addToast} />;
+
+      // General & Resources
+      case '/pricing':
+        return <Pricing onAddToast={addToast} />;
+      case '/blog':
+        return <Blog onAddToast={addToast} />;
+      case '/changelog':
+        return <Changelog />;
+      case '/integrations':
+        return <Integrations onAddToast={addToast} />;
+      case '/faq':
+        return <Faq />;
+      case '/about':
+        return <About />;
+      case '/contact':
+        return <Contact onAddToast={addToast} />;
+      case '/privacy':
+        return <Privacy />;
+      case '/terms':
+        return <Terms />;
+      case '/sitemap':
+        return <SitemapPage onAddToast={addToast} />;
+
+      // QA Testing Labs
+      case '/testing/forms':
+      case '/forms':
+        return <FormTesting onAddToast={addToast} />;
+      case '/testing/tables':
+      case '/tables':
+        return <TableTesting onAddToast={addToast} />;
+      case '/testing/dialogs':
+      case '/dialogs':
+        return <DialogTesting onAddToast={addToast} />;
+      case '/testing/interactions':
+      case '/interactions':
+        return <InteractionTesting onAddToast={addToast} />;
+      case '/testing/auth':
+      case '/auth':
+        return <AuthTesting onAddToast={addToast} />;
+      case '/testing/api-sandbox':
+      case '/api':
+        return <ApiSandboxTesting onAddToast={addToast} />;
+      case '/testing/cctld-matrix':
+        return <CctldMatrixTesting onAddToast={addToast} />;
+
+      default:
+        return (
+          <Home
+            onOpenSnippets={() => setIsSnippetsOpen(true)}
+            onRunHealthCheck={runAutomatedHealthCheck}
+            isRunningCheck={isRunningSuite}
+            onAddToast={addToast}
+          />
+        );
+    }
   };
 
   return (
-    <div className="min-h-screen bg-[#070b14] text-slate-100 flex flex-col font-sans selection:bg-blue-600 selection:text-white">
-      {/* Top Navigation */}
+    <div className="min-h-screen bg-[#070b14] text-slate-100 flex flex-col font-sans selection:bg-red-600 selection:text-white">
+      {/* Crossover Announcement Banner */}
+      <AnnouncementBar />
+
+      {/* Primary Top Navigation */}
       <Navbar
-        activePage={activePage}
-        setActivePage={setActivePage}
         onOpenSnippets={() => setIsSnippetsOpen(true)}
+        onOpenSearch={() => setIsSearchOpen(true)}
         onRunHealthCheck={runAutomatedHealthCheck}
         isRunningCheck={isRunningSuite}
+        onToast={addToast}
       />
 
-      {/* Main Page Content */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        {activePage === 'dashboard' && (
-          <Dashboard 
-            setActivePage={setActivePage} 
-            onOpenSnippets={() => setIsSnippetsOpen(true)}
-            onRunHealthCheck={runAutomatedHealthCheck}
-          />
-        )}
-        {activePage === 'forms' && <FormTesting onAddToast={addToast} />}
-        {activePage === 'tables' && <TableTesting onAddToast={addToast} />}
-        {activePage === 'dialogs' && <DialogTesting onAddToast={addToast} />}
-        {activePage === 'interactions' && <InteractionTesting onAddToast={addToast} />}
-        {activePage === 'auth' && <AuthTesting onAddToast={addToast} />}
-        {activePage === 'api' && <ApiSandboxTesting onAddToast={addToast} />}
+      {/* Main Dynamic Viewport */}
+      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+        {renderActiveRoute()}
       </main>
 
-      {/* Footer */}
-      <footer className="border-t border-slate-800/80 bg-[#090e1a] py-8 text-xs text-slate-500">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-2">
-            <div className="w-5 h-5 rounded-md bg-blue-600/30 text-blue-400 flex items-center justify-center">
-              <ShieldCheck className="w-3.5 h-3.5" />
-            </div>
-            <span className="font-semibold text-slate-300">TestArena QA Hub</span>
-            <span>• 7 Standard Testing Lab Pages</span>
-          </div>
-
-          <div className="flex items-center gap-4 text-slate-400">
-            <button onClick={() => setIsSnippetsOpen(true)} className="hover:text-blue-400 transition">
-              Automation Snippets
-            </button>
-            <button onClick={() => setActivePage('dashboard')} className="hover:text-blue-400 transition">
-              Suite Overview
-            </button>
-            <span className="font-mono text-[11px] text-slate-500">All DOM Locators Deterministic</span>
-          </div>
-        </div>
-      </footer>
+      {/* Upgraded Footer */}
+      <Footer onOpenSnippets={() => setIsSnippetsOpen(true)} />
 
       {/* Global Toast Stack */}
       <div id="toast-container" className="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm pointer-events-none">
@@ -144,12 +242,12 @@ export default function App() {
             key={toast.id}
             className={`pointer-events-auto p-3.5 rounded-xl shadow-2xl border text-xs flex items-start gap-2.5 transition-all duration-300 animate-slideUp ${
               toast.type === 'success'
-                ? 'bg-emerald-950/90 border-emerald-500/40 text-emerald-200'
+                ? 'bg-emerald-950/95 border-emerald-500/40 text-emerald-200'
                 : toast.type === 'error'
-                ? 'bg-rose-950/90 border-rose-500/40 text-rose-200'
+                ? 'bg-rose-950/95 border-rose-500/40 text-rose-200'
                 : toast.type === 'warning'
-                ? 'bg-amber-950/90 border-amber-500/40 text-amber-200'
-                : 'bg-slate-900/90 border-slate-700 text-slate-200'
+                ? 'bg-amber-950/95 border-amber-500/40 text-amber-200'
+                : 'bg-slate-900/95 border-slate-700 text-slate-200'
             }`}
           >
             {toast.type === 'success' && <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />}
@@ -161,7 +259,7 @@ export default function App() {
             
             <button
               onClick={() => removeToast(toast.id)}
-              className="text-slate-400 hover:text-white transition"
+              className="text-slate-400 hover:text-white transition cursor-pointer"
             >
               <X className="w-3.5 h-3.5" />
             </button>
@@ -169,15 +267,21 @@ export default function App() {
         ))}
       </div>
 
+      {/* Search Modal (Ctrl+K) */}
+      <SearchModal
+        isOpen={isSearchOpen}
+        onClose={() => setIsSearchOpen(false)}
+      />
+
       {/* Code Snippets Modal */}
       <CodeSnippetModal
         isOpen={isSnippetsOpen}
         onClose={() => setIsSnippetsOpen(false)}
       />
 
-      {/* Suite Health Check Modal */}
+      {/* Health Check Modal */}
       {isHealthCheckOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fadeIn">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-fadeIn">
           <div id="health-check-modal" className="w-full max-w-xl bg-slate-900 border border-slate-700 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6">
             <div className="flex items-center justify-between pb-4 border-b border-slate-800">
               <div className="flex items-center gap-3">
@@ -185,8 +289,8 @@ export default function App() {
                   <Play className="w-5 h-5 fill-current" />
                 </div>
                 <div>
-                  <h3 className="text-base font-bold text-white">Automated Suite Execution</h3>
-                  <p className="text-xs text-slate-400">Real-time simulation across all 6 testbeds</p>
+                  <h3 className="text-base font-bold text-white">Automated Multi-Suite Verification</h3>
+                  <p className="text-xs text-slate-400">Real-time simulation across all 7 testbeds &amp; 29 pages</p>
                 </div>
               </div>
               <button
@@ -198,7 +302,7 @@ export default function App() {
             </div>
 
             {/* Test Execution List */}
-            <div className="space-y-3">
+            <div className="space-y-2.5 max-h-72 overflow-y-auto pr-1">
               {suiteResults.map((res, i) => (
                 <div 
                   key={i} 
@@ -220,23 +324,23 @@ export default function App() {
               {isRunningSuite && (
                 <div className="p-3.5 rounded-xl bg-blue-950/30 border border-blue-500/30 flex items-center gap-3 text-xs text-blue-300">
                   <div className="w-4 h-4 border-2 border-blue-400 border-t-transparent rounded-full animate-spin shrink-0" />
-                  <span>Executing next automation assertion step...</span>
+                  <span>Executing next assertion step...</span>
                 </div>
               )}
             </div>
 
             {/* Completion Status */}
-            {!isRunningSuite && suiteResults.length === 6 && (
+            {!isRunningSuite && suiteResults.length === 7 && (
               <div className="p-4 rounded-xl bg-emerald-950/60 border border-emerald-500/40 text-emerald-300 text-xs flex items-center justify-between">
                 <div>
                   <strong className="block text-emerald-200 font-bold">100% Suite Pass Rate!</strong>
-                  <span>All 6 testing modules verified against Playwright & Cypress criteria.</span>
+                  <span>All 7 testing modules &amp; 29 static pages verified against Playwright criteria.</span>
                 </div>
                 <button
                   onClick={() => setIsHealthCheckOpen(false)}
-                  className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold transition"
+                  className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold transition cursor-pointer"
                 >
-                  Done
+                  Complete
                 </button>
               </div>
             )}
@@ -244,5 +348,13 @@ export default function App() {
         </div>
       )}
     </div>
+  );
+}
+
+export default function App() {
+  return (
+    <RouterProvider>
+      <AppContent />
+    </RouterProvider>
   );
 }

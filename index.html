@@ -1,24 +1,131 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark h-full">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%233b82f6'><path d='M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z'/></svg>" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>TestArena QA - Automated & Manual Testing Practice Ground</title>
-    <meta name="description" content="A comprehensive 7-page testing playground with deterministic DOM locators, form validation, dynamic tables, modals, drag-and-drop, 2FA auth, and REST API mocking." />
+    <meta name="theme-color" content="#e62429" />
+    
+    <!-- Primary Page Metadata -->
+    <title>Marvel × DC Multiverse & QA Testing Hub — Official Testing Platform</title>
+    <meta name="title" content="Marvel × DC Multiverse & QA Testing Hub — Official Testing Platform" />
+    <meta name="description" content="High-performance testing and documentation starter kit. 25+ pre-rendered static testing pages, superhero archives, ccTLD proxy simulators, hreflangs, and automated QA suites." />
+    <meta name="application-name" content="Marvel × DC Multiverse QA Hub" />
+    <meta name="author" content="Multiverse Initiative & DocTunes" />
+    <meta name="keywords" content="marvel dc collab,batman reading guide,avengers doomsday,static documentation starter kit,cctld testing,hreflang tags,qa testing playground,sitemap xml,llms.txt,playwright automation" />
+    <meta name="creator" content="Marvel × DC × DocTunes" />
+    <meta name="publisher" content="Marvel × DC Multiverse" />
+    
+    <!-- Robots & Crawler Directives -->
+    <meta name="robots" content="index, follow" />
+    <meta name="googlebot" content="index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1" />
 
-    <!-- Multilingual Alternate Links & Translation Script -->
-    <link href="https://ja.divanshutora.in/" hreflang="x-default" rel="alternate">
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://divanshu.doctunes.io/" />
+
+    <!-- Multilingual Alternate Hreflang Tags (ccTLD & Sub-Proxy Routing) -->
+    <link href="https://cctld.divanshutora.in/" hreflang="x-default" rel="alternate">
+    <link href="https://hindi.divanshutora.in/" hreflang="hi" rel="alternate">
     <link href="https://japanese.divanshutora.in/" hreflang="ja" rel="alternate">
+    <link href="https://french.divanshutora.in/" hreflang="fr" rel="alternate">
+
+    <link rel="alternate" hreflang="x-default" href="https://divanshu.doctunes.io/" />
+    <link rel="alternate" hreflang="en" href="https://divanshu.doctunes.io/" />
+    <link rel="alternate" hreflang="hi" href="https://hi.divanshu.doctunes.io/" />
+    <link rel="alternate" hreflang="ja" href="https://ja.divanshu.doctunes.io/" />
+    <link rel="alternate" hreflang="pa" href="https://pa.divanshu.doctunes.io/" />
+    <link rel="alternate" hreflang="mr" href="https://mr.divanshu.doctunes.io/" />
+    <link rel="alternate" hreflang="es" href="https://es.divanshu.doctunes.io/" />
+    <link rel="alternate" hreflang="fr" href="https://fr.divanshu.doctunes.io/" />
+    <link rel="alternate" hreflang="de" href="https://de.divanshu.doctunes.io/" />
+    <link rel="alternate" hreflang="zh" href="https://zh.divanshu.doctunes.io/" />
+    <link rel="alternate" hreflang="ar" href="https://ar.divanshu.doctunes.io/" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://divanshu.doctunes.io/" />
+    <meta property="og:title" content="Marvel × DC Multiverse & QA Testing Hub — Official Testing Platform" />
+    <meta property="og:description" content="High-performance testing and documentation starter kit. 25+ pre-rendered static testing pages, superhero archives, ccTLD proxy simulators, hreflangs, and automated QA suites." />
+    <meta property="og:site_name" content="Marvel × DC Multiverse" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="hi_IN" />
+    <meta property="og:locale:alternate" content="ja_JP" />
+    <meta property="og:locale:alternate" content="pa_IN" />
+    <meta property="og:locale:alternate" content="mr_IN" />
+    <meta property="og:locale:alternate" content="es_ES" />
+    <meta property="og:locale:alternate" content="fr_FR" />
+    <meta property="og:locale:alternate" content="de_DE" />
+    <meta property="og:locale:alternate" content="zh_CN" />
+    <meta property="og:locale:alternate" content="ar_AE" />
+    <meta property="og:image" content="https://divanshu.doctunes.io/favicon.svg" />
+
+    <!-- Twitter Cards -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://divanshu.doctunes.io/" />
+    <meta name="twitter:title" content="Marvel × DC Multiverse & QA Testing Hub — Official Testing Platform" />
+    <meta name="twitter:description" content="High-performance testing and documentation starter kit. 25+ pre-rendered static testing pages, superhero archives, ccTLD proxy simulators, hreflangs, and automated QA suites." />
+    <meta name="twitter:creator" content="@marvel_dc" />
+    <meta name="twitter:image" content="https://divanshu.doctunes.io/favicon.svg" />
+
+    <!-- Favicon & Icons -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
+
+    <!-- Machine-Readable Discoverability -->
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs.txt Manifest" />
+
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+    <!-- Multilingual Live Translation Script & ccTLD Handlers -->
+    <script src="https://script-cdn.multilingual-live.com/media-seo/seo-scripts/white_label/page_translation_whitelabel.js" translation-live-api-key="879fdc2f-e1ab-4624-b8cd-4192f22b6acf" mode="auto" data-pos-x="50" data-pos-y="50" crossorigin="anonymous" defer></script>
     <script src="https://script-cdn.multilipi.com/static/JS/page_translations.js" multilipi-key="b5a18000-bb72-4db6-ac74-3604c2833b3f" mode="auto" data-pos-x="50" data-pos-y="50" crossorigin="anonymous" defer></script>
 
-    <!-- Google Fonts: Inter -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Schema.org JSON-LD Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://divanshu.doctunes.io/#website",
+          "url": "https://divanshu.doctunes.io/",
+          "name": "Marvel × DC Multiverse QA Testing Hub",
+          "description": "Official Marvel & DC Multiverse 100% static documentation and QA testing playground.",
+          "inLanguage": ["en", "hi", "ja", "pa", "mr", "es", "fr", "de", "zh", "ar"],
+          "potentialAction": {
+            "@type": "SearchAction",
+            "target": "https://divanshu.doctunes.io/showcase?q={search_term_string}",
+            "query-input": "required name=search_term_string"
+          }
+        },
+        {
+          "@type": "SoftwareApplication",
+          "@id": "https://divanshu.doctunes.io/#software",
+          "name": "Marvel × DC Multiverse Testing Kit",
+          "applicationCategory": "DeveloperApplication",
+          "operatingSystem": "All",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          }
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://divanshu.doctunes.io/#org",
+          "name": "Marvel Studios × DC Entertainment Collaboration",
+          "url": "https://divanshu.doctunes.io",
+          "logo": "https://divanshu.doctunes.io/favicon.svg"
+        }
+      ]
+    }
+    </script>
   </head>
-  <body class="bg-[#070b14] text-slate-100 antialiased">
-    <div id="root"></div>
+  <body class="bg-[#070b14] text-slate-100 antialiased selection:bg-red-600 selection:text-white font-sans min-h-screen flex flex-col">
+    <div id="root" class="flex-1 flex flex-col"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

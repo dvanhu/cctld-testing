@@ -1,0 +1,23 @@
+# robots.txt for Marvel × DC Multiverse QA & Documentation Testing Hub
+# https://divanshu.doctunes.io / https://cctld.divanshutora.in / https://cctld-testing.pages.dev
+
+User-agent: *
+Allow: /
+
+# Disallow private build artifacts
+Disallow: /api/private/
+Disallow: /_next/
+Disallow: /admin/sandbox/
+
+# Crawl-delay for polite indexers
+Crawl-delay: 1
+
+# Sitemaps
+Sitemap: https://divanshu.doctunes.io/sitemap.xml
+Sitemap: https://cctld.divanshutora.in/sitemap.xml
+Sitemap: https://divanshu.doctunes.io/sitemap-hreflang.xml
+Sitemap: https://cctld-testing.pages.dev/sitemap.xml
+
+# Machine-Readable AI & LLM Manifests
+# LLMs Text standard (RFC draft)
+# Accessible at /llms.txt and /llm.txt
